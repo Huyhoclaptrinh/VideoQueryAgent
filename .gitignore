@@ -1,0 +1,18 @@
+# Virtual environment
+venv/
+
+# Python cache
+__pycache__/
+
+# Environment variables
+.env
+
+# Temporary files
+temp_audio.mp3
+temp_frames/
+
+# Coverage reports
+.coverage
+
+# Data files
+data/

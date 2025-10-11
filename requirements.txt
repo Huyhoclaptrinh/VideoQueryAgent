@@ -1,0 +1,7 @@
+google-generativeai
+openai-whisper
+opencv-python
+moviepy
+python-dotenv
+Pillow
+googlesearch-python
