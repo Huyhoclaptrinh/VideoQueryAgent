@@ -10,7 +10,7 @@ The agent performs a multi-step analysis:
 2.  **Audio Transcription**: The extracted audio is transcribed into a timestamped text using OpenAI's `Whisper` model.
 3.  **Visual Analysis**: The script extracts sample frames from the video for visual context.
 4.  **Subject Identification**: It uses the Gemini model to analyze the transcript and video frames to identify the main subject of the video.
-5.  **Dynamic Web Search**: The identified subject is then used as a query for a web search using the `googlesearch-python` library to gather additional, up-to-date information.
+5.  **Dynamic Web Search**: The identified subject is then used as a query for a web search using the `duckduckgo-search` library to gather additional, up-to-date information.
 6.  **Final Answer Synthesis**: The Gemini model synthesizes a final, comprehensive answer using the user's question, the audio transcript, the video frames, and the context from the web search results.
 
 ## Features
@@ -19,6 +19,12 @@ The agent performs a multi-step analysis:
 *   **Visual Content Analysis**: Can identify objects and scenes from the video frames.
 *   **Contextual Web Search**: Dynamically searches the web for more information about the video's subject.
 *   **Multi-modal Answering**: Combines audio, visual, and web data to provide detailed answers.
+
+## Web Search Implementation
+
+The web search functionality is currently implemented using the `duckduckgo-search` library. This library is free and does not require an API key, making it easy to get started.
+
+However, for more robust and reliable web search results, especially in a production environment, it is recommended to use the official **Google Custom Search JSON API**. This requires setting up a Google Cloud Project and obtaining an API key. You can find more information on how to do this in the [Google Cloud documentation](https://developers.google.com/custom-search/v1/overview).
 
 ## Setup
 
@@ -34,7 +40,7 @@ The agent performs a multi-step analysis:
     source venv/bin/activate
     ```
 
-3.  **Install Dependencies**: Install all the required Python packages from the cleaned-up `requirements.txt` file:
+3.  **Install Dependencies**: Install all the required Python packages from the `requirements.txt` file:
     ```bash
     pip install -r requirements.txt
     ```
@@ -48,18 +54,11 @@ The agent performs a multi-step analysis:
 
 ## Usage
 
-1.  **Place your video file**: Put your video file inside the `data` directory.
-
-2.  **Edit the controller script**: Open `controller.py` and find the following line at the bottom of the file:
-    ```python
-    # TODO: Replace "test_video" with the name of your video file inside the "data" directory.
-    video_file = Path("data") / "test_video"
-    ```
-    Change `"test_video"` to the name of your video file (e.g., `"my_awesome_video.mp4"`). You can also change the `user_question` variable on the next line to ask a different question.
-
-3.  **Run the script**: Execute the `controller.py` script from your terminal.
+1.  **Run the Streamlit app**:
     ```bash
-    python3 controller.py
+    streamlit run app.py
     ```
 
-The script will then perform the full analysis and print the final answer to the console.
+2.  **Upload your video file** and **ask a question** in the web interface.
+
+3.  Click the **"Get Answer"** button to start the analysis. The answer will be displayed on the page.

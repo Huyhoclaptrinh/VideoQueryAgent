@@ -4,4 +4,7 @@ opencv-python
 moviepy
 python-dotenv
 Pillow
-googlesearch-python
+brave-search
+streamlit
+requests
+beautifulsoup4
