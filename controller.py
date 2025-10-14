@@ -28,7 +28,7 @@ brave_api_key = os.environ.get("BRAVE_API_KEY")
 if not brave_api_key:
     raise ValueError("BRAVE_API_KEY not found. Please set it in your environment or a .env file.")
 
-def get_answer(video_path, question, perform_web_search):
+def get_answer(video_path, question, perform_web_search, chat_history=None):
     """
     Answers a question about a video using a transcript, video frames, and optionally web search.
 
@@ -36,26 +36,20 @@ def get_answer(video_path, question, perform_web_search):
         video_path (str): The path to the video file.
         question (str): The question to answer.
         perform_web_search (bool): Whether to perform a web search for additional context.
+        chat_history (list, optional): A list of previous chat messages. Defaults to None.
 
     Returns:
         dict: A dictionary containing the answer and the search results.
     """
     logging.info("Starting get_answer function")
+    
+    model = genai.GenerativeModel('gemini-2.0-flash')
+
+    # Process video and generate summary
     print("Processing video...")
     fps, audio_path = process_video(video_path)
-    print(f"Video FPS: {fps}")
-    print(f"Extracted audio to: {audio_path}")
-
-    print("Transcribing audio...")
     transcript = transcribe_audio(audio_path)
-    print("Transcription complete.")
-
-    print("Extracting frames...")
     frame_paths = extract_frames(video_path)
-    print(f"Extracted {len(frame_paths)} frames.")
-
-    # 1. Generate video summary
-    print("Generating video summary...")
     summary_prompt_parts = [
         "Summarize the following video transcript and frames. Identify the main subject and key events.\n\n",
         "Transcript:\n"
@@ -68,56 +62,74 @@ def get_answer(video_path, question, perform_web_search):
         with PIL.Image.open(frame_path) as img:
             summary_prompt_parts.append(img.copy())
     
-    model = genai.GenerativeModel('gemini-2.0-flash')
     video_summary = model.generate_content(summary_prompt_parts).text
     print(f"Video summary: {video_summary}")
 
+    if not perform_web_search:
+        # If no web search, answer from summary
+        final_prompt = f"Answer the user's question based on the provided video summary.\n\nVideo Summary:\n{video_summary}\n\nQuestion: {question}"
+        answer = model.generate_content(final_prompt).text.strip()
+        return {"answer": answer, "search_results": []}
+
+    # If web search is enabled
     search_results_list = []
     search_content = ""
-    if perform_web_search:
-        # 2. Web Search
-        print("Generating search query...")
-        search_query = model.generate_content(["Generate a concise search query to find information about this question:", question]).text.strip()
-        print(f"Searching for '{search_query}'...")
-        brave = Brave(api_key=brave_api_key)
-        search_results = brave.search(q=search_query, count=5)
-        print("Web search complete.")
+    
+    search_query_prompt = f"""You are a search query generator. Your task is to generate a concise web search query that is likely to yield relevant results for the user's question, given the context of the video summary. The query should be a few keywords. Do not generate a long text or a list of suggestions.
 
-        # Fetch and clean content from search results
-        for result in search_results.web.results:
-            try:
-                # Ignoring SSL errors for debugging purposes
-                with warnings.catch_warnings():
-                    warnings.simplefilter("ignore")
-                    response = requests.get(result.url, timeout=10, verify=False)
-                soup = BeautifulSoup(response.text, 'html.parser')
-                main_content = soup.find('main') or soup.find('article') or soup.find('div', {'id': 'content'}) or soup.body
-                if main_content:
-                    body = main_content.get_text("\n", strip=True)
-                    search_content += body + "\n\n"
-                    search_results_list.append({
-                        'title': result.title,
-                        'href': result.url,
-                        'body': body
-                    })
-            except requests.RequestException as e:
-                print(f"Error fetching {result.url}: {e}")
+Video Summary: {video_summary}
+
+Question: {question}"""
+    search_query = model.generate_content(search_query_prompt).text.strip()
+    if not search_query:
+        search_query = question
+    print(f"Generated search query: {search_query}")
+    print(f"Searching for '{search_query}'...")
+    brave = Brave(api_key=brave_api_key)
+    search_results_raw = brave.search(q=search_query, count=5, result_filter="web", raw=True)
+    print("Web search complete.")
+
+    # Fetch and clean content from search results
+    for result in search_results_raw.get("web", {}).get("results", []):
+        try:
+            # Ignoring SSL errors for debugging purposes
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                response = requests.get(result.get("url"), timeout=10, verify=False)
+            soup = BeautifulSoup(response.text, 'html.parser')
+            main_content = soup.find('main') or soup.find('article') or soup.find('div', {'id': 'content'}) or soup.body
+            if main_content:
+                body = main_content.get_text("\n", strip=True)
+                search_content += body + "\n\n"
+                search_results_list.append({
+                    'title': result.get("title"),
+                    'href': result.get("url"),
+                    'body': body
+                })
+        except requests.RequestException as e:
+            print(f"Error fetching {result.get('url')}: {e}")
 
     # 3. Generate final answer
     print("Generating final answer...")
-    final_prompt = f"You are an AI assistant. Use the following video summary and web search results to answer the user's question.\n\nVideo Summary:\n{video_summary}\n\nWeb Search Results:\n{search_content}\n\nQuestion: {question}"
 
-    response = model.generate_content(final_prompt)
-    print("Gemini API call complete.")
+    final_prompt = f"""You are an expert AI assistant. Your task is to answer the user's question based on the provided video summary and web search results.
+First, use the video summary to understand the context of the question.
+Then, use the web search results to find the specific information the user is asking for.
+If the answer is in the web search results, provide it.
+If the answer is not in the web search results, use the information from the video summary to provide a partial answer and explain your reasoning.
+If you cannot answer the question at all, explain why.
 
-    # Clean up temporary files
-    os.remove(audio_path)
-    print(f"Removed temporary audio file: {audio_path}")
-    for frame_path in frame_paths:
-        os.remove(frame_path)
-    print("Removed temporary frame files.")
-    if os.path.exists("temp_frames") and not os.listdir("temp_frames"):
-        os.rmdir("temp_frames")
-        print("Removed temporary frames directory.")
+Video Summary:
+{video_summary}
 
-    return {"answer": response.text, "search_results": search_results_list}
+Web Search Results:
+{search_content}
+
+Question: {question}
+
+Answer:
+"""
+
+    answer = model.generate_content(final_prompt).text.strip()
+
+    return {"answer": answer, "search_results": search_results_list}

@@ -41,8 +41,8 @@ if prompt := st.chat_input("Ask a question about the video"):
                 video_path = tmp_file.name
             
             try:
-                with st.spinner('Analyzing video... This may take a moment.'):
-                    response_data = controller.get_answer(video_path, prompt, perform_web_search)
+                with st.spinner('Thinking...'):
+                    response_data = controller.get_answer(video_path, prompt, perform_web_search, st.session_state.messages)
                 
                 response = response_data["answer"]
                 search_results = response_data["search_results"]
@@ -52,7 +52,6 @@ if prompt := st.chat_input("Ask a question about the video"):
                     with st.expander("Search Results"):
                         for result in search_results:
                             st.write(f"**{result['title']}**")
-                            st.write(result['href'])
                             st.write(result['body'])
                 
                 st.session_state.messages.append({"role": "assistant", "content": response, "search_results": search_results})

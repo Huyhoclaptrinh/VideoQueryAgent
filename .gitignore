@@ -16,3 +16,4 @@ temp_frames/
 
 # Data files
 data/
+.cache
