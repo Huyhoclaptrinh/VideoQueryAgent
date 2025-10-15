@@ -5,6 +5,6 @@ moviepy
 python-dotenv
 Pillow
 brave-search
-streamlit
+Flask
 requests
 beautifulsoup4

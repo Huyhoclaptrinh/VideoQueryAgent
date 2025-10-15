@@ -1,0 +1,172 @@
+ * Serving Flask app 'app'
+ * Debug mode: on
+INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.0.0.153:5000
+INFO:werkzeug:[33mPress CTRL+C to quit[0m
+INFO:werkzeug: * Restarting with watchdog (inotify)
+WARNING:werkzeug: * Debugger is active!
+INFO:werkzeug: * Debugger PIN: 864-243-546
+INFO:werkzeug: * Detected change in '/home/kita/Documents/Learning/VideoQueryAgent/controller.py', reloading
+INFO:werkzeug: * Detected change in '/home/kita/Documents/Learning/VideoQueryAgent/app.py', reloading
+INFO:werkzeug: * Detected change in '/home/kita/Documents/Learning/VideoQueryAgent/controller.py', reloading
+INFO:werkzeug: * Detected change in '/home/kita/Documents/Learning/VideoQueryAgent/app.py', reloading
+INFO:werkzeug: * Detected change in '/home/kita/Documents/Learning/VideoQueryAgent/app.py', reloading
+INFO:werkzeug: * Detected change in '/home/kita/Documents/Learning/VideoQueryAgent/controller.py', reloading
+INFO:werkzeug: * Restarting with watchdog (inotify)
+WARNING:werkzeug: * Debugger is active!
+INFO:werkzeug: * Debugger PIN: 864-243-546
+INFO:werkzeug:127.0.0.1 - - [14/Oct/2025 23:25:05] "GET / HTTP/1.1" 200 -
+INFO:root:Starting get_answer function
+Processing video...
+MoviePy - Writing audio in temp_audio.mp3
+chunk:   0%|          | 0/973 [00:00<?, ?it/s, now=None]chunk:  14%|█▎        | 132/973 [00:00<00:00, 1318.56it/s, now=None]chunk:  27%|██▋       | 264/973 [00:00<00:00, 1087.98it/s, now=None]chunk:  39%|███▊      | 376/973 [00:00<00:00, 1042.20it/s, now=None]chunk:  50%|████▉     | 482/973 [00:00<00:00, 1011.12it/s, now=None]chunk:  60%|██████    | 584/973 [00:00<00:00, 1003.53it/s, now=None]chunk:  70%|███████   | 685/973 [00:00<00:00, 965.70it/s, now=None] chunk:  84%|████████▎ | 814/973 [00:00<00:00, 1049.45it/s, now=None]chunk:  95%|█████████▍| 920/973 [00:00<00:00, 1030.72it/s, now=None]                                                                    WARNING:py.warnings:/home/kita/Documents/Learning/VideoQueryAgent/venv/lib/python3.9/site-packages/whisper/transcribe.py:132: UserWarning: FP16 is not supported on CPU; using FP32 instead
+  warnings.warn("FP16 is not supported on CPU; using FP32 instead")
+
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1760509545.174919  266546 alts_credentials.cc:93] ALTS creds ignored. Not running on GCP and untrusted ALTS is not enabled.
+WARNING:py.warnings:/home/kita/Documents/Learning/VideoQueryAgent/venv/lib/python3.9/site-packages/werkzeug/sansio/response.py:232: UserWarning: The 'session' cookie is too large: the value was 7891 bytes but the header required 26 extra bytes. The final size was 7917 bytes but the limit is 4093 bytes. Browsers may silently ignore cookies larger than this.
+  dump_cookie(
+
+INFO:werkzeug:127.0.0.1 - - [14/Oct/2025 23:25:54] "[32mPOST /ask HTTP/1.1[0m" 302 -
+INFO:werkzeug:127.0.0.1 - - [14/Oct/2025 23:25:54] "GET / HTTP/1.1" 200 -
+INFO:root:Starting get_answer function
+MoviePy - Done.
+Video summary: Here's a summary of the video transcript and frames:
+
+**Main Subject:** A racehorse named Sipto Shio and her disruptive behavior at the 2005 Autumn Tenno Sho race in Tokyo.
+
+**Key Events:**
+
+*   Sipto Shio refused to enter the race.
+*   She wandered around the spectator area, ignoring her jockey, Kanichi Ikazo.
+*   Kanichi Ikazo had to dismount, and Sipto Shio was escorted by stable hands to the starting area.
+*   Kanichi Ikazo had to run alongside her to the starting area.
+*   Sipto Shio received a warning from racing officials (JRA).
+*   The incident was especially problematic because Emperor Akihito and Empress Michiko were in attendance, marking the first time in 160 years that Japanese Royalty attended. This resulted in delays to the race.
+Generated search query: Sipto Shio 2005 Autumn Tenno Sho
+Searching for 'Sipto Shio 2005 Autumn Tenno Sho'...
+Web search complete.
+Generating final answer...
+Processing video...
+MoviePy - Writing audio in temp_audio.mp3
+chunk:   0%|          | 0/973 [00:00<?, ?it/s, now=None]chunk:  13%|█▎        | 126/973 [00:00<00:00, 1173.78it/s, now=None]chunk:  25%|██▌       | 244/973 [00:00<00:00, 1135.99it/s, now=None]chunk:  37%|███▋      | 358/973 [00:00<00:00, 1005.21it/s, now=None]chunk:  47%|████▋     | 462/973 [00:00<00:00, 1009.82it/s, now=None]chunk:  58%|█████▊    | 564/973 [00:00<00:00, 1012.24it/s, now=None]chunk:  68%|██████▊   | 666/973 [00:00<00:00, 967.47it/s, now=None] chunk:  80%|████████  | 782/973 [00:00<00:00, 1014.35it/s, now=None]chunk:  91%|█████████ | 886/973 [00:00<00:00, 1004.72it/s, now=None]                                                                    WARNING:py.warnings:/home/kita/Documents/Learning/VideoQueryAgent/venv/lib/python3.9/site-packages/whisper/transcribe.py:132: UserWarning: FP16 is not supported on CPU; using FP32 instead
+  warnings.warn("FP16 is not supported on CPU; using FP32 instead")
+
+INFO:werkzeug:127.0.0.1 - - [14/Oct/2025 23:26:45] "[32mPOST /ask HTTP/1.1[0m" 302 -
+INFO:werkzeug:127.0.0.1 - - [14/Oct/2025 23:26:45] "GET / HTTP/1.1" 200 -
+INFO:root:Starting get_answer function
+MoviePy - Done.
+Video summary: Here's a summary of the video transcript and frames:
+
+**Main Subject:** The misbehavior of a racehorse named Sipto Shio during the 2005 Tenno Sho Autumn race at the Tokyo Race Track.
+
+**Key Events:**
+
+*   Sipto Shio refused to enter the race, preferring to wander around the spectator stands.
+*   Her jockey, Kanichi Ikazo, was unable to control her and eventually dismounted.
+*   Sipto Shio was escorted to the starting area by stable hands, with the jockey running alongside.
+*   The incident was considered problematic due to the presence of Emperor Akihito and Empress Michiko, who attended the event.
+*   Sipto Shio received a warning from race officials because the delay was unprecedented.
+Processing video...
+MoviePy - Writing audio in temp_audio.mp3
+chunk:   0%|          | 0/973 [00:00<?, ?it/s, now=None]chunk:  15%|█▍        | 142/973 [00:00<00:00, 1358.49it/s, now=None]chunk:  29%|██▊       | 278/973 [00:00<00:00, 1130.08it/s, now=None]chunk:  40%|████      | 394/973 [00:00<00:00, 1095.41it/s, now=None]chunk:  52%|█████▏    | 505/973 [00:00<00:00, 1058.05it/s, now=None]chunk:  63%|██████▎   | 612/973 [00:00<00:00, 1021.40it/s, now=None]chunk:  73%|███████▎  | 715/973 [00:00<00:00, 1001.95it/s, now=None]chunk:  86%|████████▌ | 838/973 [00:00<00:00, 1063.49it/s, now=None]chunk:  97%|█████████▋| 945/973 [00:00<00:00, 1026.76it/s, now=None]                                                                    WARNING:py.warnings:/home/kita/Documents/Learning/VideoQueryAgent/venv/lib/python3.9/site-packages/whisper/transcribe.py:132: UserWarning: FP16 is not supported on CPU; using FP32 instead
+  warnings.warn("FP16 is not supported on CPU; using FP32 instead")
+
+WARNING:py.warnings:/home/kita/Documents/Learning/VideoQueryAgent/venv/lib/python3.9/site-packages/werkzeug/sansio/response.py:232: UserWarning: The 'session' cookie is too large: the value was 7256 bytes but the header required 26 extra bytes. The final size was 7282 bytes but the limit is 4093 bytes. Browsers may silently ignore cookies larger than this.
+  dump_cookie(
+
+INFO:werkzeug:127.0.0.1 - - [14/Oct/2025 23:27:27] "[32mPOST /ask HTTP/1.1[0m" 302 -
+INFO:werkzeug:127.0.0.1 - - [14/Oct/2025 23:27:27] "GET / HTTP/1.1" 200 -
+INFO:root:Starting get_answer function
+MoviePy - Done.
+Video summary: Here is a summary of the video transcript and frames:
+
+**Main Subject:** The video discusses an incident involving the racehorse Sipto Shio during the 2005 Autumn Tenno Sho race at the Tokyo Race Track.
+
+**Key Events:**
+
+*   Sipto Shio refused to enter the race, loitering near the spectator stands.
+*   Jockey Kanichi Ikazo was unable to persuade her to move.
+*   Kanichi Ikazo had to dismount, and Sipto Shio was escorted to the starting area by stable hands while Kanichi ran alongside her.
+*   Sipto Shio received a warning from JRA officials for delaying the race.
+*   The incident was particularly problematic because Emperor Akihito and Empress Michiko were in attendance, marking the first time in 160 years that the Emperor and Empress of Japan attended the race.
+
+The video portrays Sipto Shio as a beloved "brat" despite her misbehavior.
+Generated search query: 2005 Autumn Tenno Sho Sipto Shio
+Searching for '2005 Autumn Tenno Sho Sipto Shio'...
+Web search complete.
+Generating final answer...
+Processing video...
+MoviePy - Writing audio in temp_audio.mp3
+chunk:   0%|          | 0/973 [00:00<?, ?it/s, now=None]chunk:  15%|█▌        | 148/973 [00:00<00:00, 1477.19it/s, now=None]chunk:  30%|███       | 296/973 [00:00<00:00, 1195.73it/s, now=None]chunk:  43%|████▎     | 419/973 [00:00<00:00, 1201.43it/s, now=None]chunk:  56%|█████▌    | 542/973 [00:00<00:00, 1171.03it/s, now=None]chunk:  68%|██████▊   | 662/973 [00:00<00:00, 1175.66it/s, now=None]chunk:  80%|████████  | 781/973 [00:00<00:00, 1149.32it/s, now=None]chunk:  94%|█████████▍| 917/973 [00:00<00:00, 1196.20it/s, now=None]                                                                    WARNING:py.warnings:/home/kita/Documents/Learning/VideoQueryAgent/venv/lib/python3.9/site-packages/whisper/transcribe.py:132: UserWarning: FP16 is not supported on CPU; using FP32 instead
+  warnings.warn("FP16 is not supported on CPU; using FP32 instead")
+
+INFO:werkzeug:127.0.0.1 - - [14/Oct/2025 23:28:26] "[32mPOST /ask HTTP/1.1[0m" 302 -
+INFO:werkzeug:127.0.0.1 - - [14/Oct/2025 23:28:26] "GET / HTTP/1.1" 200 -
+INFO:werkzeug: * Detected change in '/home/kita/Documents/Learning/VideoQueryAgent/controller.py', reloading
+INFO:werkzeug: * Detected change in '/home/kita/Documents/Learning/VideoQueryAgent/controller.py', reloading
+INFO:werkzeug: * Detected change in '/home/kita/Documents/Learning/VideoQueryAgent/controller.py', reloading
+MoviePy - Done.
+Video summary: Here is a summary of the provided video transcript and frames:
+
+**Main Subject:** The video is about the Japanese racehorse Sipto Shio and a problematic incident during the 2005 Autumn Tunnel Show (Tenno Sho Autumn) at the Tokyo Race Track.
+
+**Key Events:**
+
+*   **Refusal to Enter the Race:** Sipto Shio refused to enter the race, causing a scene.
+*   **Emperor and Empress Presence:** Emperor Akihito and Empress Michiko were in attendance, adding to the pressure to keep the race on schedule.
+*   **Jockey's Efforts:** Jockey Kanichi Ikazo tried to persuade Sipto Shio to move, but she wouldn't budge.
+*   **Escorted to the Starting Area:** The jockey had to dismount, and stable hands escorted Sipto Shio to the starting area.
+*   **Warning from Officials:** Sipto Shio received a warning from Jare officials for delaying the race, as it was the first time in 160 years that the Emperor and Empress of Japan had attended.
+*   **Beloved Brat:** Despite her behavior, Sipto Shio remains a beloved horse.
+
+The frames support the transcript's narrative by showing the race track, the horse being difficult in the spectator area, the horse being escorted, the actual race, and the Emperor and Empress in attendance.
+Generated search query: 2005 Tenno Sho Autumn race participants
+Searching for '2005 Tenno Sho Autumn race participants'...
+Web search complete.
+Generating final answer...
+INFO:werkzeug: * Restarting with watchdog (inotify)
+WARNING:werkzeug: * Debugger is active!
+INFO:werkzeug: * Debugger PIN: 864-243-546
+INFO:werkzeug: * Detected change in '/home/kita/Documents/Learning/VideoQueryAgent/app.py', reloading
+INFO:werkzeug: * Detected change in '/home/kita/Documents/Learning/VideoQueryAgent/app.py', reloading
+INFO:werkzeug: * Restarting with watchdog (inotify)
+WARNING:werkzeug: * Debugger is active!
+INFO:werkzeug: * Debugger PIN: 864-243-546
+INFO:werkzeug: * Detected change in '/home/kita/Documents/Learning/VideoQueryAgent/controller.py', reloading
+INFO:werkzeug: * Detected change in '/home/kita/Documents/Learning/VideoQueryAgent/controller.py', reloading
+INFO:werkzeug: * Detected change in '/home/kita/Documents/Learning/VideoQueryAgent/app.py', reloading
+INFO:werkzeug: * Detected change in '/home/kita/Documents/Learning/VideoQueryAgent/controller.py', reloading
+INFO:werkzeug: * Detected change in '/home/kita/Documents/Learning/VideoQueryAgent/app.py', reloading
+INFO:werkzeug: * Restarting with watchdog (inotify)
+WARNING:werkzeug: * Debugger is active!
+INFO:werkzeug: * Debugger PIN: 864-243-546
+INFO:werkzeug:127.0.0.1 - - [14/Oct/2025 23:33:24] "GET / HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [14/Oct/2025 23:33:28] "GET / HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [14/Oct/2025 23:34:26] "GET / HTTP/1.1" 200 -
+INFO:root:Generating video summary
+MoviePy - Writing audio in temp_audio.mp3
+chunk:   0%|          | 0/973 [00:00<?, ?it/s, now=None]chunk:  13%|█▎        | 126/973 [00:00<00:00, 1226.53it/s, now=None]chunk:  26%|██▌       | 249/973 [00:00<00:00, 1137.40it/s, now=None]chunk:  37%|███▋      | 364/973 [00:00<00:00, 1085.99it/s, now=None]chunk:  49%|████▊     | 473/973 [00:00<00:00, 1033.65it/s, now=None]chunk:  59%|█████▉    | 577/973 [00:00<00:00, 1008.79it/s, now=None]chunk:  70%|██████▉   | 678/973 [00:00<00:00, 919.73it/s, now=None] chunk:  80%|████████  | 782/973 [00:00<00:00, 952.46it/s, now=None]chunk:  90%|█████████ | 879/973 [00:00<00:00, 935.60it/s, now=None]                                                                   INFO:root:Generating video summary
+MoviePy - Done.
+MoviePy - Writing audio in temp_audio.mp3
+chunk:   0%|          | 0/973 [00:00<?, ?it/s, now=None]WARNING:py.warnings:/home/kita/Documents/Learning/VideoQueryAgent/venv/lib/python3.9/site-packages/whisper/transcribe.py:132: UserWarning: FP16 is not supported on CPU; using FP32 instead
+  warnings.warn("FP16 is not supported on CPU; using FP32 instead")
+
+chunk:  12%|█▏        | 113/973 [00:00<00:01, 835.19it/s, now=None]INFO:werkzeug:127.0.0.1 - - [14/Oct/2025 23:34:56] "[32mPOST /ask HTTP/1.1[0m" 302 -
+chunk:  21%|██        | 204/973 [00:00<00:00, 864.29it/s, now=None]chunk:  30%|██▉       | 291/973 [00:00<00:00, 847.86it/s, now=None]chunk:  39%|███▊      | 376/973 [00:00<00:00, 845.03it/s, now=None]chunk:  47%|████▋     | 461/973 [00:00<00:00, 720.19it/s, now=None]chunk:  56%|█████▌    | 543/973 [00:00<00:00, 738.38it/s, now=None]chunk:  64%|██████▍   | 623/973 [00:00<00:00, 745.74it/s, now=None]chunk:  75%|███████▍  | 727/973 [00:00<00:00, 820.99it/s, now=None]chunk:  85%|████████▌ | 831/973 [00:01<00:00, 870.62it/s, now=None]chunk:  95%|█████████▍| 920/973 [00:01<00:00, 876.14it/s, now=None]                                                                   WARNING:py.warnings:/home/kita/Documents/Learning/VideoQueryAgent/venv/lib/python3.9/site-packages/whisper/transcribe.py:132: UserWarning: FP16 is not supported on CPU; using FP32 instead
+  warnings.warn("FP16 is not supported on CPU; using FP32 instead")
+
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1760510110.037712  276372 alts_credentials.cc:93] ALTS creds ignored. Not running on GCP and untrusted ALTS is not enabled.
+INFO:root:Video summary generated
+INFO:root:Starting get_answer function
+WARNING:py.warnings:/home/kita/Documents/Learning/VideoQueryAgent/venv/lib/python3.9/site-packages/werkzeug/sansio/response.py:232: UserWarning: The 'session' cookie is too large: the value was 6266 bytes but the header required 26 extra bytes. The final size was 6292 bytes but the limit is 4093 bytes. Browsers may silently ignore cookies larger than this.
+  dump_cookie(
+
+INFO:werkzeug:127.0.0.1 - - [14/Oct/2025 23:35:22] "[32mPOST /ask HTTP/1.1[0m" 302 -
+INFO:werkzeug:127.0.0.1 - - [14/Oct/2025 23:35:22] "GET / HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [14/Oct/2025 23:42:33] "GET / HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [14/Oct/2025 23:45:31] "GET / HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [14/Oct/2025 23:45:36] "GET / HTTP/1.1" 200 -
